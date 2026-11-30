@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJ NOVA — EPK | House · Tech House · Afro House</title>
+<meta name="description" content="EPK oficial de DJ NOVA. House, Tech House y Afro House. Booking para eventos privados, bodas, corporativos y clubs.">
+<meta name="theme-color" content="#07060a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2307060a'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23a855f7' font-family='Arial'>N</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07060a;
+    --panel:#100d16;
+    --panel2:#151020;
+    --purple:#a855f7;
+    --purple2:#7c3aed;
+    --cyan:#22d3ee;
+    --white:#f5f3ff;
+    --muted:#a79fb5;
+    --line:#2a2238;
+    --glow:0 0 60px rgba(168,85,247,.25);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--white);
+    font-family:Montserrat,Arial,sans-serif; -webkit-text-size-adjust:100%;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(700px 500px at 85% -5%, rgba(168,85,247,.20), transparent 60%),
+      radial-gradient(600px 400px at 0% 30%, rgba(34,211,238,.10), transparent 60%),
+      radial-gradient(500px 400px at 50% 100%, rgba(124,58,237,.12), transparent 60%);
+  }
+  a{color:inherit; text-decoration:none}
+  img{display:block; max-width:100%}
+  .wrap{width:100%; max-width:1180px; margin:0 auto; padding:0 20px}
+  .display{font-family:"Bebas Neue",Impact,sans-serif; font-weight:400; letter-spacing:.02em}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:10px; font-weight:800; letter-spacing:.22em; text-transform:uppercase; color:var(--cyan);
+  }
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--cyan); display:inline-block}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:13px 18px; border-radius:999px; border:1px solid transparent;
+    font-family:inherit; font-size:10.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+    cursor:pointer; transition:.2s;
+  }
+  .btn-primary{
+    background:linear-gradient(90deg,var(--purple2),var(--purple),var(--cyan));
+    background-size:200% 100%; color:#0a0612;
+    box-shadow:0 10px 34px rgba(168,85,247,.35);
+  }
+  .btn-primary:hover{background-position:100% 50%; transform:translateY(-1px)}
+  .btn-ghost{border-color:#3b2f4f; color:var(--white); background:rgba(255,255,255,.02)}
+  .btn-ghost:hover{border-color:var(--cyan); color:var(--cyan)}
+  .btn svg{width:16px; height:16px; flex:none}
+
+  /* NAV */
+  .nav{
+    position:fixed; z-index:100; top:0; left:0; right:0;
+    transition:background .3s, border-color .3s, backdrop-filter .3s;
+    border-bottom:1px solid transparent;
+  }
+  .nav.scrolled{
+    background:rgba(7,6,10,.86); border-color:#241c33;
+    backdrop-filter:blur(16px);
+  }
+  .nav-inner{height:74px; display:flex; align-items:center; justify-content:space-between; gap:16px}
+  .brand{display:flex; align-items:center; gap:10px; font-family:"Bebas Neue",Impact,sans-serif; font-size:26px; letter-spacing:.14em}
+  .brand .mark{
+    width:36px; height:36px; border-radius:50%; display:grid; place-items:center;
+    background:conic-gradient(from 210deg,var(--purple),var(--cyan),var(--purple));
+    color:#07060a; font-family:Montserrat,sans-serif; font-size:15px; font-weight:900; letter-spacing:0;
+    box-shadow:0 0 24px rgba(168,85,247,.5);
+  }
+  .nav-links{display:none; align-items:center; gap:26px}
+  .nav-links a{font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#cfc7dc}
+  .nav-links a:hover{color:var(--cyan)}
+  .nav .btn{padding:10px 14px; font-size:9px}
+  @media (min-width:900px){.nav-links{display:flex}}
+
+  /* HERO */
+  .hero{
+    position:relative; min-height:100svh; display:flex; align-items:flex-end;
+    padding:120px 0 54px; overflow:hidden;
+  }
+  .hero-bg{position:absolute; inset:0; z-index:0}
+  .hero-bg img{width:100%; height:100%; object-fit:cover; object-position:center 30%; filter:saturate(1.05) contrast(1.05)}
+  .hero-bg::after{
+    content:""; position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, rgba(7,6,10,.55) 0%, rgba(7,6,10,.25) 40%, rgba(7,6,10,.92) 82%, var(--bg) 100%),
+      radial-gradient(600px 400px at 80% 20%, rgba(168,85,247,.35), transparent 65%);
+  }
+  .hero-content{position:relative; z-index:1; width:100%}
+  .hero-badge{
+    display:inline-flex; align-items:center; gap:8px; margin-bottom:18px;
+    padding:8px 12px; border-radius:999px; border:1px solid rgba(34,211,238,.35);
+    background:rgba(34,211,238,.08); color:var(--cyan);
+    font-size:9px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+  }
+  .hero-badge .dot{width:7px; height:7px; border-radius:50%; background:var(--cyan); box-shadow:0 0 12px var(--cyan)}
+  .hero h1{
+    margin:0; font-size:clamp(74px,17vw,180px); line-height:.8;
+    letter-spacing:.01em; text-transform:uppercase;
+    background:linear-gradient(180deg,#fff 20%,#d8c7ff 55%,#a855f7 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 10px 40px rgba(168,85,247,.25));
+  }
+  .hero-sub{
+    display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin-top:14px;
+    font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#d8d0e6;
+  }
+  .hero-sub span{display:inline-flex; align-items:center; gap:8px}
+  .hero-sub i{width:4px; height:4px; border-radius:50%; background:var(--purple); display:inline-block}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px}
+  .hero-stats{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:40px;
+    max-width:640px; border-top:1px solid rgba(255,255,255,.12); padding-top:20px;
+  }
+  .hero-stats b{display:block; font-family:"Bebas Neue",Impact,sans-serif; font-size:clamp(28px,6vw,44px); line-height:1; color:var(--white)}
+  .hero-stats span{display:block; margin-top:4px; font-size:8.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+
+  /* MARQUEE */
+  .marquee{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    background:#0a0810; overflow:hidden; padding:13px 0;
+  }
+  .marquee-track{display:flex; gap:34px; width:max-content; animation:scroll 28s linear infinite}
+  .marquee span{
+    display:inline-flex; align-items:center; gap:34px;
+    font-family:"Bebas Neue",Impact,sans-serif; font-size:19px; letter-spacing:.14em; color:#8d7fa3;
+    white-space:nowrap;
+  }
+  .marquee span::after{content:"✦"; color:var(--purple); font-family:Montserrat,sans-serif; font-size:12px}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* SECTIONS */
+  section{scroll-margin-top:78px}
+  .section{padding:86px 0}
+  .section-head{max-width:660px; margin-bottom:30px}
+  .section-head h2{
+    margin:10px 0 0; font-family:"Bebas Neue",Impact,sans-serif;
+    font-size:clamp(42px,8vw,70px); line-height:.9; letter-spacing:.01em;
+  }
+  .section-head h2 em{font-style:normal; color:var(--purple)}
+  .section-head p{margin:14px 0 0; color:var(--muted); font-size:12.5px; line-height:1.8}
+
+  /* BIO */
+  .bio-grid{display:grid; gap:34px; align-items:center}
+  .bio-photo{position:relative}
+  .bio-photo img{border-radius:18px; width:100%; aspect-ratio:4/5; object-fit:cover; filter:grayscale(.15) contrast(1.05)}
+  .bio-photo::before{
+    content:""; position:absolute; inset:-14px 14px 14px -14px; z-index:-1;
+    border:1px solid rgba(168,85,247,.45); border-radius:20px;
+  }
+  .bio-photo .tag{
+    position:absolute; left:14px; bottom:14px; padding:8px 11px; border-radius:999px;
+    background:rgba(7,6,10,.72); border:1px solid rgba(255,255,255,.16); backdrop-filter:blur(8px);
+    font-size:9px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--cyan);
+  }
+  .bio-text p{color:var(--muted); font-size:12.5px; line-height:1.9; margin:0 0 14px}
+  .bio-text p strong{color:var(--white)}
+  .bio-list{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px}
+  .bio-list div{
+    padding:12px; border-radius:10px; border:1px solid var(--line); background:var(--panel);
+    font-size:10px; font-weight:700; letter-spacing:.05em; color:#d8d0e6;
+  }
+  .bio-list div span{display:block; margin-top:3px; font-weight:500; color:var(--muted); letter-spacing:0}
+  @media (min-width:860px){.bio-grid{grid-template-columns:.85fr 1.15fr; gap:60px}}
+
+  /* SERVICES */
+  .services-grid{display:grid; gap:14px}
+  .service{
+    position:relative; overflow:hidden; padding:24px 20px; border-radius:16px;
+    border:1px solid var(--line); background:linear-gradient(160deg,var(--panel2),var(--panel));
+    transition:.25s;
+  }
+  .service:hover{transform:translateY(-3px); border-color:#4b3a68; box-shadow:var(--glow)}
+  .service .num{
+    font-family:"Bebas Neue",Impact,sans-serif; font-size:13px; letter-spacing:.18em; color:var(--purple);
+  }
+  .service h3{margin:10px 0 0; font-family:"Bebas Neue",Impact,sans-serif; font-size:28px; letter-spacing:.03em}
+  .service p{margin:8px 0 0; color:var(--muted); font-size:11px; line-height:1.7}
+  @media (min-width:640px){.services-grid{grid-template-columns:1fr 1fr}}
+  @media (min-width:980px){.services-grid{grid-template-columns:repeat(4,1fr)}}
+
+  /* GALLERY */
+  .gallery-grid{display:grid; gap:10px; grid-template-columns:1fr 1fr}
+  .gallery-grid figure{
+    position:relative; margin:0; overflow:hidden; border-radius:14px; background:#0a0810;
+    border:1px solid var(--line);
+  }
+  .gallery-grid img{width:100%; height:100%; object-fit:cover; transition:transform .5s}
+  .gallery-grid figure:hover img{transform:scale(1.04)}
+  .gallery-grid figure::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg,transparent 55%,rgba(7,6,10,.65));
+    pointer-events:none;
+  }
+  .gallery-grid .wide{grid-column:span 2}
+  .gallery-grid .wide img{aspect-ratio:16/8}
+  .gallery-grid .tall img{aspect-ratio:3/4}
+  @media (min-width:760px){
+    .gallery-grid{grid-template-columns:repeat(4,1fr)}
+    .gallery-grid .wide{grid-column:span 2}
+  }
+
+  /* RIDER */
+  .rider-box{
+    display:grid; gap:22px; padding:26px 22px; border-radius:18px;
+    border:1px solid var(--line); background:linear-gradient(160deg,#120e1b,#0b0811);
+  }
+  .rider-box h3{margin:0; font-family:"Bebas Neue",Impact,sans-serif; font-size:26px; letter-spacing:.04em; color:var(--cyan)}
+  .rider-list{list-style:none; margin:12px 0 0; padding:0; display:grid; gap:9px}
+  .rider-list li{display:flex; gap:9px; font-size:11px; line-height:1.5; color:#d8d0e6}
+  .rider-list li::before{content:"✓"; color:var(--purple); font-weight:900; flex:none}
+  @media (min-width:760px){.rider-box{grid-template-columns:1fr 1fr; gap:36px; padding:34px 30px}}
+
+  /* MIXES */
+  .mixes-grid{display:grid; gap:12px}
+  .mix{
+    display:flex; align-items:center; gap:16px; padding:18px; border-radius:14px;
+    border:1px solid var(--line); background:var(--panel); transition:.2s;
+  }
+  .mix:hover{border-color:var(--purple); background:var(--panel2)}
+  .mix-play{
+    width:46px; height:46px; flex:none; border-radius:50%; display:grid; place-items:center;
+    background:linear-gradient(135deg,var(--purple2),var(--cyan)); color:#07060a;
+  }
+  .mix-play svg{width:18px; height:18px}
+  .mix-meta{flex:1; min-width:0}
+  .mix-meta b{display:block; font-size:12px; letter-spacing:.02em}
+  .mix-meta span{display:block; margin-top:3px; font-size:9.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.1em}
+  .mix-arrow{color:var(--muted); font-size:18px}
+  @media (min-width:760px){.mixes-grid{grid-template-columns:1fr 1fr}}
+
+  /* TESTIMONIALS */
+  .quotes{display:grid; gap:14px}
+  .quote{
+    padding:24px 20px; border-radius:16px; border:1px solid var(--line);
+    background:linear-gradient(160deg,var(--panel2),var(--panel));
+  }
+  .quote .stars{color:var(--purple); letter-spacing:.2em; font-size:11px}
+  .quote p{margin:12px 0 16px; font-size:12px; line-height:1.8; color:#e4ddef}
+  .quote b{display:block; font-size:10px; letter-spacing:.08em; text-transform:uppercase}
+  .quote span{display:block; margin-top:3px; font-size:9px; color:var(--muted)}
+  @media (min-width:760px){.quotes{grid-template-columns:repeat(3,1fr)}}
+
+  /* BOOKING */
+  .booking{
+    position:relative; overflow:hidden; border-top:1px solid var(--line);
+    background:
+      radial-gradient(700px 400px at 90% 0%, rgba(168,85,247,.20), transparent 60%),
+      radial-gradient(500px 300px at 0% 100%, rgba(34,211,238,.10), transparent 60%),
+      #08060d;
+  }
+  .booking-grid{display:grid; gap:36px; align-items:start}
+  .booking-info h2{
+    margin:10px 0 0; font-family:"Bebas Neue",Impact,sans-serif;
+    font-size:clamp(44px,9vw,76px); line-height:.88;
+  }
+  .booking-info h2 em{font-style:normal; color:var(--purple)}
+  .booking-info p{margin:16px 0 0; color:var(--muted); font-size:12.5px; line-height:1.8; max-width:460px}
+  .booking-contact{display:grid; gap:10px; margin-top:24px}
+  .booking-contact a{
+    display:flex; align-items:center; gap:11px; font-size:11px; color:#d8d0e6;
+  }
+  .booking-contact a b{color:var(--cyan); font-weight:700}
+  .booking-contact .ico{
+    width:34px; height:34px; flex:none; border-radius:9px; display:grid; place-items:center;
+    border:1px solid var(--line); background:var(--panel); color:var(--purple);
+  }
+  .booking-contact .ico svg{width:16px; height:16px}
+  .form-card{
+    padding:24px 20px; border-radius:18px; border:1px solid #33264a;
+    background:linear-gradient(160deg,#151022,#0c0912);
+    box-shadow:0 30px 80px rgba(0,0,0,.45);
+  }
+  .form-card h3{margin:0 0 4px; font-family:"Bebas Neue",Impact,sans-serif; font-size:28px; letter-spacing:.04em}
+  .form-card .sub{margin:0 0 18px; color:var(--muted); font-size:10.5px; line-height:1.6}
+  .field{margin-bottom:11px}
+  .field label{display:block; margin-bottom:5px; font-size:8.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#a79fb5}
+  .field input,.field select,.field textarea{
+    width:100%; padding:12px 11px; border-radius:9px; border:1px solid #352a47;
+    background:#0a0810; color:var(--white); font-family:inherit; font-size:12px; outline:none;
+    transition:border-color .2s;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--purple)}
+  .field textarea{resize:vertical; min-height:86px}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:9px}
+  .form-card .btn{width:100%; margin-top:6px}
+  .form-note{margin:10px 0 0; font-size:9px; line-height:1.5; color:#7f748f; text-align:center}
+  @media (min-width:900px){.booking-grid{grid-template-columns:1fr .9fr; gap:60px}}
+
+  /* FOOTER */
+  .footer{padding:34px 0 28px; border-top:1px solid var(--line); background:#060509}
+  .foot-top{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px}
+  .foot-links{display:flex; flex-wrap:wrap; gap:16px}
+  .foot-links a{font-size:9.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#9d92ad}
+  .foot-links a:hover{color:var(--cyan)}
+  .foot-bottom{
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;
+    margin-top:22px; padding-top:14px; border-top:1px solid #1b1526;
+    color:#6f657e; font-size:9px;
+  }
+  .foot-bottom b{color:#9d92ad; font-weight:600}
+
+  /* FLOATING WHATSAPP */
+  .wa-fab{
+    position:fixed; z-index:90; right:14px; bottom:14px;
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 15px; border-radius:999px;
+    background:linear-gradient(90deg,#1faa59,#25d366); color:#04220f;
+    font-size:9.5px; font-weight:900; letter-spacing:.08em; text-transform:uppercase;
+    box-shadow:0 12px 34px rgba(0,0,0,.5), 0 0 0 4px rgba(37,211,102,.15);
+    animation:pulse 2.6s ease-in-out infinite;
+  }
+  .wa-fab svg{width:17px; height:17px; flex:none}
+  @keyframes pulse{
+    0%,100%{box-shadow:0 12px 34px rgba(0,0,0,.5), 0 0 0 4px rgba(37,211,102,.15)}
+    50%{box-shadow:0 12px 34px rgba(0,0,0,.5), 0 0 0 10px rgba(37,211,102,0)}
+  }
+  @media (min-width:760px){.wa-fab{right:22px; bottom:22px; padding:13px 18px; font-size:10.5px}}
+
+  /* REVEAL */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease}
+  .reveal.visible{opacity:1; transform:none}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important}
+    .reveal{opacity:1; transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#inicio" class="brand" aria-label="DJ NOVA inicio">
+      <span class="mark">N</span> NOVA
+    </a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#bio">Bio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#galeria">Galería</a>
+      <a href="#rider">Rider</a>
+      <a href="#mixes">Mixes</a>
+    </nav>
+    <a class="btn btn-primary" href="#booking">Booking</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="assets/hero.jpg" alt="" fetchpriority="high">
+    </div>
+    <div class="wrap hero-content">
+      <div class="hero-badge"><span class="dot"></span> Disponible para booking 2026</div>
+      <h1 class="display">DJ NOVA</h1>
+      <div class="hero-sub">
+        <span>House</span><i></i>
+        <span>Tech House</span><i></i>
+        <span>Afro House</span><i></i>
+        <span>Bogotá · Colombia</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#booking">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18"/><rect x="3" y="4" width="18" height="18" rx="2"/></svg>
+          Reservar fecha
+        </a>
+        <a class="btn btn-ghost" href="#mixes">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          Escuchar mix
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div><b>+8</b><span>Años en cabina</span></div>
+        <div><b>+250</b><span>Eventos en vivo</span></div>
+        <div><b>120K</b><span>Seguidores</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>House</span><span>Tech House</span><span>Afro House</span><span>Deep House</span><span>Melodic</span><span>Club</span><span>Weddings</span><span>Corporate</span>
+      <span>House</span><span>Tech House</span><span>Afro House</span><span>Deep House</span><span>Melodic</span><span>Club</span><span>Weddings</span><span>Corporate</span>
+    </div>
+  </div>
+
+  <section class="section" id="bio">
+    <div class="wrap">
+      <div class="bio-grid">
+        <div class="bio-photo reveal">
+          <img src="assets/dj.jpg" alt="DJ NOVA en cabina" loading="lazy">
+          <span class="tag">En vivo · Bogotá</span>
+        </div>
+        <div class="bio-text reveal">
+          <span class="eyebrow">La energía detrás de la cabina</span>
+          <h2 class="display" style="font-size:clamp(40px,7vw,64px);line-height:.92;margin:10px 0 0">Música que mueve<br>la noche</h2>
+          <p style="margin-top:16px">DJ NOVA es un proyecto de <strong>House, Tech House y Afro House</strong> nacido en Bogotá. Su propuesta combina groove orgánico, voces y capas melódicas para construir sets que suben de temperatura sin perder elegancia.</p>
+          <p>Ha pasado por rooftops, clubs, bodas, activaciones de marca y eventos corporativos. Su sello: leer la pista, cuidar el momento y entregar una experiencia que la gente recuerda.</p>
+          <div class="bio-list">
+            <div>Formato<span>DJ set · Live hybrid</span></div>
+            <div>Duración<span>2 a 6 horas</span></div>
+            <div>Cobertura<span>Bogotá y nacional</span></div>
+            <div>Idiomas<span>Español · Inglés</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="servicios">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Servicios</span>
+        <h2>Más que un DJ,<br><em>una experiencia</em></h2>
+        <p>Cada evento tiene su propio ritmo. Estos son los formatos que mejor se adaptan a lo que necesitas.</p>
+      </div>
+      <div class="services-grid">
+        <article class="service reveal">
+          <div class="num">01</div>
+          <h3>Club & Rooftop</h3>
+          <p>Sets de 2 a 6 horas con lectura de pista, transiciones cuidadas y energía progresiva.</p>
+        </article>
+        <article class="service reveal">
+          <div class="num">02</div>
+          <h3>Bodas</h3>
+          <p>Ceremonia, cóctel y fiesta. Música curada para todas las edades, sin perder el groove.</p>
+        </article>
+        <article class="service reveal">
+          <div class="num">03</div>
+          <h3>Corporativos</h3>
+          <p>Activaciones de marca, lanzamientos y celebraciones con una estética sonora premium.</p>
+        </article>
+        <article class="service reveal">
+          <div class="num">04</div>
+          <h3>Eventos privados</h3>
+          <p>Cumpleaños, aniversarios y reuniones íntimas con montaje a medida y sonido profesional.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="galeria">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Galería</span>
+        <h2>La noche en<br><em>imágenes</em></h2>
+      </div>
+      <div class="gallery-grid">
+        <figure class="wide reveal"><img src="assets/hero.jpg" alt="DJ NOVA en vivo entre humo y luces" loading="lazy"></figure>
+        <figure class="tall reveal"><img src="assets/crowd-1.jpg" alt="Público en evento con luces moradas" loading="lazy"></figure>
+        <figure class="tall reveal"><img src="assets/crowd-2.jpg" alt="Público disfrutando del set" loading="lazy"></figure>
+        <figure class="reveal"><img src="assets/dj.jpg" alt="DJ NOVA en cabina" loading="lazy"></figure>
+        <figure class="reveal"><img src="assets/crowd-3.jpg" alt="Ambiente de fiesta" loading="lazy"></figure>
+        <figure class="wide reveal"><img src="assets/crowd-1.jpg" alt="Show en vivo" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="rider">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Rider técnico</span>
+        <h2>Todo listo para<br><em>sonar bien</em></h2>
+        <p>Este es el rider base. Se ajusta según el formato, la duración y el lugar del evento.</p>
+      </div>
+      <div class="rider-box reveal">
+        <div>
+          <h3>Equipo</h3>
+          <ul class="rider-list">
+            <li>2 CDJ-3000 o 2 CDJ-2000 NXS2</li>
+            <li>1 DJM-900 NXS2 o V10</li>
+            <li>Monitoreo de cabina (2 parlantes)</li>
+            <li>Mesa de 1.20 m con tapete anti-vibración</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Producción</h3>
+          <ul class="rider-list">
+            <li>Sonido profesional estéreo (PA)</li>
+            <li>Iluminación básica para cabina</li>
+            <li>2 tomas de corriente independientes</li>
+            <li>Acceso a camerino y agua</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mixes">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Mixes</span>
+        <h2>Escucha antes<br><em>de reservar</em></h2>
+      </div>
+      <div class="mixes-grid">
+        <a class="mix reveal" href="https://soundcloud.com" target="_blank" rel="noopener">
+          <span class="mix-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="mix-meta"><b>Sunset Rooftop Session</b><span>Afro House · 62 min</span></span>
+          <span class="mix-arrow">↗</span>
+        </a>
+        <a class="mix reveal" href="https://soundcloud.com" target="_blank" rel="noopener">
+          <span class="mix-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="mix-meta"><b>Late Night Groove</b><span>Tech House · 58 min</span></span>
+          <span class="mix-arrow">↗</span>
+        </a>
+        <a class="mix reveal" href="https://soundcloud.com" target="_blank" rel="noopener">
+          <span class="mix-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="mix-meta"><b>Wedding Warm Up</b><span>House · 45 min</span></span>
+          <span class="mix-arrow">↗</span>
+        </a>
+        <a class="mix reveal" href="https://soundcloud.com" target="_blank" rel="noopener">
+          <span class="mix-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="mix-meta"><b>Melodic Sunset</b><span>Melodic House · 54 min</span></span>
+          <span class="mix-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="testimonios">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Testimonios</span>
+        <h2>Lo que dicen<br><em>después del show</em></h2>
+      </div>
+      <div class="quotes">
+        <article class="quote reveal">
+          <div class="stars">★★★★★</div>
+          <p>“Se leyó la pista toda la noche. La gente no se bajó de la pista hasta el final.”</p>
+          <b>Laura M.</b><span>Boda · Bogotá</span>
+        </article>
+        <article class="quote reveal">
+          <div class="stars">★★★★★</div>
+          <p>“El nivel de producción y el gusto musical elevaron el evento. Nuestros invitados quedaron encantados.”</p>
+          <b>Andrés R.</b><span>Corporativo · Medellín</span>
+        </article>
+        <article class="quote reveal">
+          <div class="stars">★★★★★</div>
+          <p>“Puntual, profesional y con una energía increíble. Ya lo tenemos en la lista para la próxima temporada.”</p>
+          <b>Valentina G.</b><span>Rooftop · Bogotá</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section booking" id="booking">
+    <div class="wrap booking-grid">
+      <div class="booking-info reveal">
+        <span class="eyebrow">Booking</span>
+        <h2>Tu fecha.<br><em>Tu historia.</em></h2>
+        <p>Cuéntame qué tienes en mente: tipo de evento, fecha, ciudad y número de invitados. Te respondo con disponibilidad y propuesta en menos de 24 horas.</p>
+        <div class="booking-contact">
+          <a href="https://wa.me/573001234567" target="_blank" rel="noopener">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.5-5.6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.3.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.4-.3Z"/></svg></span>
+            WhatsApp <b>+57 300 123 4567</b>
+          </a>
+          <a href="mailto:booking@djnova.com">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            booking@djnova.com
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+            @djnova
+          </a>
+        </div>
+      </div>
+
+      <form class="form-card reveal" id="bookingForm" novalidate>
+        <h3>Solicita tu fecha</h3>
+        <p class="sub">Respondo personalmente. Sin compromiso.</p>
+        <div class="row2">
+          <div class="field">
+            <label for="bName">Nombre</label>
+            <input id="bName" name="bName" autocomplete="name" placeholder="Tu nombre" required>
+          </div>
+          <div class="field">
+            <label for="bCity">Ciudad</label>
+            <input id="bCity" name="bCity" placeholder="Bogotá" required>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="bType">Tipo de evento</label>
+            <select id="bType" name="bType">
+              <option>Boda</option>
+              <option>Evento privado</option>
+              <option>Corporativo</option>
+              <option>Club / Rooftop</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bDate">Fecha</label>
+            <input id="bDate" name="bDate" type="date">
+          </div>
+        </div>
+        <div class="field">
+          <label for="bGuests">Invitados (aprox.)</label>
+          <input id="bGuests" name="bGuests" inputmode="numeric" placeholder="Ej: 120">
+        </div>
+        <div class="field">
+          <label for="bMessage">Cuéntame más</label>
+          <textarea id="bMessage" name="bMessage" placeholder="Lugar, horario, duración, referencias..."></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+          Enviar booking por WhatsApp
+        </button>
+        <p class="form-note" id="formNote">Se abre WhatsApp con tu solicitud lista para enviar.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <a href="#inicio" class="brand" aria-label="DJ NOVA inicio">
+        <span class="mark">N</span> NOVA
+      </a>
+      <div class="foot-links">
+        <a href="#bio">Bio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Galería</a>
+        <a href="#rider">Rider</a>
+        <a href="#booking">Booking</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> DJ NOVA. Todos los derechos reservados.</span>
+      <span>EPK demo · personalizable para tu marca</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-fab" href="https://wa.me/573001234567?text=Hola%20DJ%20NOVA%2C%20quiero%20cotizar%20un%20booking." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.5-5.6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.3.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.4-.3Z"/></svg>
+  Booking
+</a>
+
+<script>
+  const $ = (s) => document.querySelector(s);
+
+  // Año
+  $("#year").textContent = new Date().getFullYear();
+
+  // Nav con fondo al hacer scroll
+  const nav = $("#nav");
+  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 30);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("visible"));
+  }
+
+  // Booking por WhatsApp
+  $("#bookingForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = $("#bName").value.trim();
+    const city = $("#bCity").value.trim();
+    const type = $("#bType").value;
+    const date = $("#bDate").value;
+    const guests = $("#bGuests").value.trim();
+    const message = $("#bMessage").value.trim();
+    const note = $("#formNote");
+
+    if (!name || !city) {
+      note.textContent = "Escribe tu nombre y ciudad para continuar.";
+      note.style.color = "#ff9d9d";
+      return;
+    }
+
+    let msg = "Hola DJ NOVA, quiero cotizar un booking:\n\n";
+    msg += `Nombre: ${name}\n`;
+    msg += `Ciudad: ${city}\n`;
+    msg += `Tipo de evento: ${type}\n`;
+    if (date) msg += `Fecha: ${date}\n`;
+    if (guests) msg += `Invitados: ${guests}\n`;
+    if (message) msg += `Detalles: ${message}\n`;
+    msg += "\n¿Me confirmas disponibilidad y propuesta?";
+
+    window.open(`https://wa.me/573001234567?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    note.textContent = "Abriendo WhatsApp con tu solicitud...";
+    note.style.color = "#22d3ee";
+  });
+</script>
+</body>
+</html>
